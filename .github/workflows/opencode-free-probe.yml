@@ -1,0 +1,28 @@
+name: OpenCode free inference probe
+on:
+  push:
+    branches: ['free-agent/opencode-probe']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install OpenCode
+        run: npm install -g opencode-ai
+      - name: Discover free models and test inference
+        shell: bash
+        run: |
+          set -euo pipefail
+          opencode models opencode | tee models.txt
+          model=$(grep -E '^opencode/.*-free$' models.txt | head -n 1)
+          test -n "$model"
+          mkdir -p "$RUNNER_TEMP/probe"
+          cd "$RUNNER_TEMP/probe"
+          timeout 180 opencode run --model "$model" "Reply with exactly FREE_INFERENCE_OK. Do not use tools." | tee response.txt
+          grep -q FREE_INFERENCE_OK response.txt
