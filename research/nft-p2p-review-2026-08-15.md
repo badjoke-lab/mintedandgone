@@ -52,3 +52,11 @@ Do not turn promoter statements about monthly returns, automatic profit, guarant
 ## Next action
 
 Keep `mag_candidate_001021` as a non-ready candidate. Revisit when first-party terms/operator/contract evidence is obtainable. If the gate passes, perform the full canonical duplicate scan, allocate fresh IDs from then-current `main`, create a reviewed marketplace/event/evidence bundle, run repository validation and CI, and only then merge and production-verify.
+
+## Follow-up review — 2026-12-24
+
+Disposition remains `needs_research` / candidate only. Current operating status is unverified; the August active guess is historical, not a confirmed December status.
+
+The operator-facing P2P Solutions website identifies its company in [company information](https://p2psolutions.io/company-information) and describes a [Cultari marketplace project](https://p2psolutions.io/cultari-marketplace). These first-party pages support a technical/project association worth investigating, but do not establish that NFT-P2P was renamed Cultari, that the operators or customer balances are identical, or that NFT-P2P stopped operating. The old-domain redirect was not verified. Cultari's crawl restriction was respected; no access-control bypass or private data was used.
+
+No current authoritative cessation notice, withdrawal history, customer asset migration, or operating terms for NFT-P2P were established during this review. Keep the original candidate identity, no successor relationship, no canonical marketplace/event/evidence promotion, and the full data-file duplicate-scan requirement. Do not present the operator's project-description claims as proof of current service availability or asset recovery.
